@@ -5,7 +5,7 @@ description: "How we replaced ad-hoc prompt engineering with deterministic verif
 tags: ai, agents, formalverification, workflow
 ---
 
-> **Repository (4 Languages — EN / KO / ZH-CN / JA):** `https://github.com/artisgreat1378-collab/ai-agent-reasoning-tree`
+> **Repository (4 Languages — EN / KO / ZH-CN / JA):** `https://github.com/artisgreat1378-collab/Ai-agent-reasoning-tree-`
 > Every language ships in a **3-file split format**:
 > 1. **Raw Rules Template** (copy-paste into `AGENTS.md` or global rules)
 > 2. **Expert Architecture & Mermaid Tree** (Stage 0→4 design & trade-offs)
@@ -63,6 +63,6 @@ Instead of writing longer system prompts, we turned the agent lifecycle into a *
 
 ## Read the Full Package (4 Languages)
 
-Browse the repository (`https://github.com/artisgreat1378-collab/ai-agent-reasoning-tree`) for the complete copy-paste template, Mermaid diagram, and zero-omission easy-deep guide in **English, Korean, Simplified Chinese, and Japanese**.
+Browse the repository (`https://github.com/artisgreat1378-collab/Ai-agent-reasoning-tree-`) for the complete copy-paste template, Mermaid diagram, and zero-omission easy-deep guide in **English, Korean, Simplified Chinese, and Japanese**.
 
 We actively triage constructive technical feedback (`review_feedback`) into our self-update review queue — what failure modes or guardrails would you add or challenge?

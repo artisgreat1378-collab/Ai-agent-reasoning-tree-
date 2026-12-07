@@ -2,7 +2,7 @@
 
 > **⚠️ GeekNews 게시 전 필수 체크리스트 (게시 2시간 후 삭제 불가 규정)**
 > - [x] `verify_deid.py` 및 다국어 전 파일 자동 비식별 검사 0건 통과 확인
-> - [ ] 아래 GitHub 공개 저장소 URL(`https://github.com/artisgreat1378-collab/ai-agent-reasoning-tree`) 정상 공개 확인
+> - [ ] 아래 GitHub 공개 저장소 URL(`https://github.com/artisgreat1378-collab/Ai-agent-reasoning-tree-`) 정상 공개 확인
 > - [ ] 개인 실명·이메일·로컬 경로·방 열쇠·특정 기기/카드/서비스명 0건 수동 최종 검수
 > - [ ] 사용자 최종 승인 후 1회 게시
 
@@ -12,7 +12,7 @@
 **Show GN: Jev(구조적 환각 0%) × Z3/SymPy 형식 검증 + 규칙 0% 순정 감사 + 멀티 AI 12종 예약 통합 사고트리 (한/영/중/일 공개)**
 
 ## 게시 URL
-`https://github.com/artisgreat1378-collab/ai-agent-reasoning-tree`
+`https://github.com/artisgreat1378-collab/Ai-agent-reasoning-tree-`
 
 ---
 
