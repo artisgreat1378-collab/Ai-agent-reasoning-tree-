@@ -22,74 +22,9 @@
 
 ## 2. [Main Highlight] 5-Stage End-to-End Integrated Reasoning Tree (Stage 0 → Stage 4)
 
-```mermaid
-flowchart TD
-    IN["Request Input"] --> S0_SAFE{"Global Safety Violation?<br/>(Restricted Folder / Unapproved High-Risk / Disable OS Security)"}
-    S0_SAFE -- "Yes" --> BLOCK["Block or Request Pre-Approval with Execution Plan"]
-    S0_SAFE -- "No" --> S0_GATE{"Task Classification Gate"}
+![5-Stage End-to-End Integrated Reasoning Tree (Stage 0 → Stage 4)](./assets/reasoning-tree-en-doc02-mermaid.png)
 
-    S0_GATE -- "Typo / Lookup / Cleanup / Non-Interactive" --> EXEC_FAST["Immediate Execution (Exempt)"]
-    S0_GATE -- "Large / Ambiguous (Missing Why/Who/Criteria)" --> INT["interview-me<br/>Lock 4-Category Intent + Out of Scope"]
-    S0_GATE -- "Audit Gaps in Existing Plan" --> GRILL["/grill-me Plan Inspection"]
-    S0_GATE -- "Substantive Task (Clear)" --> PRE_GATE["Pre-Evaluation Gate (2-5 lines)<br/>+ Factual & Causal Error Braking"]
-
-    INT --> S1
-    GRILL --> S1
-    PRE_GATE --> S1
-
-    subgraph S1["Stage 1. Early/Mid Research & Context Compression (Early Jev + MCP/Plugin Routing)"]
-        direction TB
-        S1_LOC{"Lookup Target"}
-        S1_LOC -- "Exact Identifier / String" --> RG["Local Search / Direct File Read<br/>(No Jev Call)"]
-        S1_LOC -- "Ambiguous Multi-File (<=40)" --> JMAP["jev_map_score<br/>(Sensitive Hard Block / No Body Returned)"]
-        S1_LOC -- "Unstructured Logs (10-120)" --> JTRI["jev_triage_logs<br/>(chunk=6, P2+P3>=0.80 Rescue)"]
-        S1_LOC -- "External Info / App / Hardware" --> PLUG["Plugin / MCP Routing<br/>search_web / keenable / context7 /<br/>browser / CLI / GPU MCP / run-workflow"]
-    end
-
-    S1 --> S2_SENS{"Public & Non-Sensitive Data?<br/>(No PII / Keys / Private Originals)"}
-
-    subgraph S2["Stage 2. [Core] Jev x Z3/SymPy Hybrid Verification Loop"]
-        direction TB
-        S2_MATH{"Boundary (>= vs >) / Multi-Rule (3+) /<br/>Denominator-Zero Domain / Hidden Math?"}
-        S2_MATH -- "Yes" --> TR["Translate Natural Language Spec -> Z3/SymPy"]
-        TR --> SB_GATE{"Non-Sensitive Code?"}
-        SB_GATE -- "Yes" --> JZ3["Synthesis B: jev_preset_audit<br/>(z3_translation_audit 3 axes)"]
-        SB_GATE -- "No (Sensitive)" --> Z3RUN
-        JZ3 --> Z3RUN["Run Local formal-tools<br/>Z3 check_claim / check_equivalence<br/>SymPy check_sympy_domain"]
-        Z3RUN --> PRIO["Priority Rule:<br/>When Translation Matches, Z3/SymPy Counterexample > Jev Probability"]
-
-        S2_PLAN{"Pre-Approval Substantive Plan /<br/>Multi-Option Comparison? (Non-Sensitive)"}
-        S2_PLAN -- "Single Plan" --> JPA["Synthesis A: jev_preset_audit<br/>(plan_audit 5-axis lint)"]
-        S2_PLAN -- "Multiple Options A/B/C" --> JCMP["Synthesis A: jev_compare<br/>(codex_choice isolation + escape options)"]
-    end
-
-    S2_SENS -- "Yes" --> S2_MATH
-    S2_SENS -- "Yes" --> S2_PLAN
-    S2_SENS -- "No (Jev Hard Block)" --> S2_MATH
-
-    PRIO --> S3
-    JPA --> S3
-    JCMP --> S3
-
-    subgraph S3["Stage 3. Disciplined Implementation, Backup & Measured Verification (lean-coding)"]
-        direction TB
-        PRE_SNAP["Local Git Checkpoint (pre)"] --> LADDER["7-Step Decision Ladder<br/>YAGNI -> Reuse -> stdlib -> Platform -> Installed -> Simple -> Minimal"]
-        LADDER --> FENCE["Chesterton's Fence<br/>(Preserve Safety Guards, Locks, Precision & Exception Contracts)"]
-        FENCE --> TEST["Surgical Edit + Real Test Execution<br/>(No Completion Report While Exit Code != 0)"]
-        TEST --> POST_SNAP["Local Git Checkpoint (post)<br/>+ 1x Full Re-Read (Halt Recursion)"]
-    end
-
-    S3 --> S4
-
-    subgraph S4["Stage 4. Autonomous Monitoring, 2-Tier Schedules, Safe Archiving, 0% Vanilla Audit & Settok Multi-AI"]
-        direction TB
-        MON["12-Job Schedule Pipeline (3 Local-Only + 6 2-Tier + 3 Extensions)<br/>External 1st Scan -> Local Measurement/Evidence Check / 3-Layer Radar"] --> UPD["Event-Chained on Hash Change<br/>ai-self-update (No Unattended Edits or Auto-Enable)"]
-        UPD --> ARCH["Safe Archive Optimization<br/>Allowlist Guard (Exclude Sensitive Monitors) / Manual '0' Bulk Stale Archive<br/>Auto-Archive with Upstream Project Cascade (cascade_upstream)"]
-        ARCH --> AUDIT["Daily Vanilla Audit A+B + Weekly Blind Comparison<br/>A: $0 Deterministic Alerts / B: 0% Global-Rules Model Diff Audit"]
-        AUDIT -- "Regression / Repatch Loop" --> ROLLBACK["Git-Diff Partial Revert then Repatch"]
-        MON <--> BRIDGE["Settok Direct HTTP Bridge<br/>60s Poll / 3 Modes (explicit/follow_up/proactive flash)<br/>25-turn/24h Rotation / brain.on Isolation / AI 3-Cap / App Review Output"]
-    end
-```
+> This image is the `flowchart TD` source from section 2 of this document rendered as-is (nodes, arrows and subgraph structure unchanged).
 
 ---
 

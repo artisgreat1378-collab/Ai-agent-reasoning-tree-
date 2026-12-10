@@ -6,6 +6,8 @@
 ## 게시 URL
 `https://github.com/artisgreat1378-collab/Ai-agent-reasoning-tree-`
 
+**그림 원본(PNG):** [Stage 0→4 전체 사고트리](https://raw.githubusercontent.com/artisgreat1378-collab/Ai-agent-reasoning-tree-/main/docs/ko/assets/reasoning-tree-ko-doc02-mermaid.png) · [7단계 결정 사다리](https://raw.githubusercontent.com/artisgreat1378-collab/Ai-agent-reasoning-tree-/main/docs/ko/assets/reasoning-tree-ko-doc01-decision-ladder.png) · [비전문가용 완전풀이 포스터](https://raw.githubusercontent.com/artisgreat1378-collab/Ai-agent-reasoning-tree-/main/docs/ko/assets/reasoning-tree-ko-doc03-easy-guide.png)
+
 ---
 
 ## 본문 초안

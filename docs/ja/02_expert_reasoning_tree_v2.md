@@ -22,74 +22,9 @@
 
 ## 2. [メインハイライト] 5段階 全体統合思考ツリー (Stage 0 → Stage 4)
 
-```mermaid
-flowchart TD
-    IN["リクエスト入力"] --> S0_SAFE{"グローバル安全ルール違反?<br/>(禁止フォルダ / 未承認の高リスク / OSセキュリティ解除)"}
-    S0_SAFE -- "はい" --> BLOCK["遮断または実行計画の事前承認を要求"]
-    S0_SAFE -- "いいえ" --> S0_GATE{"作業分類ゲート"}
+![5段階 全体統合思考ツリー (Stage 0 → Stage 4)](./assets/reasoning-tree-ja-doc02-mermaid.png)
 
-    S0_GATE -- "誤字・照会・単純整理・非対話型" --> EXEC_FAST["即時実行 (免除)"]
-    S0_GATE -- "大型・曖昧 (Why/Who/完了基準が欠落)" --> INT["interview-me<br/>目的4分類 + Out of Scope 確定"]
-    S0_GATE -- "既存計画の抜け漏れ点検" --> GRILL["/grill-me 計画点検"]
-    S0_GATE -- "実質作業 (明確)" --> PRE_GATE["事前評価ゲート (2〜5行)<br/>+ 事実・因果誤りの制動"]
-
-    INT --> S1
-    GRILL --> S1
-    PRE_GATE --> S1
-
-    subgraph S1["Stage 1. 序盤・中盤リサーチ＆文脈圧縮 (Jev序盤連携 + MCP/プラグインルーティング)"]
-        direction TB
-        S1_LOC{"探索対象"}
-        S1_LOC -- "厳密な識別子・文字列" --> RG["ローカル検索/ファイル直接照会<br/>(Jev未呼出)"]
-        S1_LOC -- "曖昧な多数ファイル (<=40)" --> JMAP["jev_map_score<br/>(機密遮断 · 本文未返却)"]
-        S1_LOC -- "非定型ログ (10〜120件)" --> JTRI["jev_triage_logs<br/>(chunk=6, P2+P3>=0.80 救済)"]
-        S1_LOC -- "外部情報・アプリ・ハードウェア" --> PLUG["プラグイン/MCPルーティング<br/>search_web / keenable / context7 /<br/>browser / CLI / GPU MCP / run-workflow"]
-    end
-
-    S1 --> S2_SENS{"公開・非機密資料か?<br/>(個人情報・鍵・非公開原本なし)"}
-
-    subgraph S2["Stage 2. [中核] Jev × Z3/SymPy 合成検証ループ"]
-        direction TB
-        S2_MATH{"境界(>= vs >) · 多重ルール(3+) ·<br/>分母0定義域 · 隠れた算術?"}
-        S2_MATH -- "はい" --> TR["自然言語要件 → Z3/SymPy翻訳"]
-        TR --> SB_GATE{"非機密コード?"}
-        SB_GATE -- "はい" --> JZ3["合成B: jev_preset_audit<br/>(z3_translation_audit 3軸)"]
-        SB_GATE -- "いいえ (機密)" --> Z3RUN
-        JZ3 --> Z3RUN["ローカル formal-tools 実行<br/>Z3 check_claim / check_equivalence<br/>SymPy check_sympy_domain"]
-        Z3RUN --> PRIO["優先順位確定:<br/>翻訳一致時は Z3/SymPy決定的反例 > Jev確率"]
-
-        S2_PLAN{"実質計画の承認直前 /<br/>複数代替案の比較? (非機密)"}
-        S2_PLAN -- "単一計画書" --> JPA["合成A: jev_preset_audit<br/>(plan_audit 5軸リント)"]
-        S2_PLAN -- "複数代替案 A/B/C" --> JCMP["合成A: jev_compare<br/>(codex_choice 隔離 + 脱出選択肢)"]
-    end
-
-    S2_SENS -- "はい" --> S2_MATH
-    S2_SENS -- "はい" --> S2_PLAN
-    S2_SENS -- "いいえ (Jevハード遮断)" --> S2_MATH
-
-    PRIO --> S3
-    JPA --> S3
-    JCMP --> S3
-
-    subgraph S3["Stage 3. 節制された実装・バックアップ・実測検証 (lean-coding)"]
-        direction TB
-        PRE_SNAP["ローカルGitチェックポイント (pre)"] --> LADDER["7段階決定ラダー<br/>YAGNI→再利用→stdlib→内蔵→導入済→単純→最小"]
-        LADDER --> FENCE["チェスタートンの柵<br/>(安全ガード・ロック・精度・例外契約の保全)"]
-        FENCE --> TEST["外科的変更 + 実テスト実行<br/>(終了コード != 0 での完了報告禁止)"]
-        TEST --> POST_SNAP["ローカルGitチェックポイント (post)<br/>+ 1回全体再読 (再帰打ち切り)"]
-    end
-
-    S3 --> S4
-
-    subgraph S4["Stage 4. 事後自律監視・定期2段分業・安全アーカイブ最適化・0%純正監査・SettokマルチAI"]
-        direction TB
-        MON["12種定期パイプライン (ローカル専任3 + 2段分業6 + 拡張3)<br/>外部一次収集 → ローカル実測/証憑照合 · 新規レーダー3重フィルター"] --> UPD["ハッシュ変化時のイベント連携<br/>ai-self-update (無人修正・自動有効化禁止)"]
-        UPD --> ARCH["安全アーカイブ最適化<br/>許可リスト保護(機密監視除外) · 手動 '0' 旧会話一括アーカイブ<br/>自動アーカイブ時の上流プロジェクト連鎖アーカイブ(cascade_upstream)"]
-        ARCH --> AUDIT["日次純正監査 A+B + 週次ブラインド比較<br/>A: コスト0円決定的警報 / B: ルール0%純正モデルdiff監査"]
-        AUDIT -- "回帰・再パッチの罠" --> ROLLBACK["Git diff基準の部分ロールバック後再パッチ"]
-        MON <--> BRIDGE["Settok直接HTTPブリッジ<br/>60秒ポーリング · 3モード(explicit/follow_up/proactive flash)<br/>25ターン/24hローテーション · brain.on隔離 · AI 3回キャップ · アプリ検収出力"]
-    end
-```
+> この図は、本文書 2 節の Mermaid `flowchart TD` ソースをそのまま描画したものです（ノード・矢印・subgraph 構造は原本どおり）。
 
 ---
 

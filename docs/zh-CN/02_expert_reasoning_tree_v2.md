@@ -22,74 +22,9 @@
 
 ## 2. [核心亮点] 5 阶段全链路综合思维树（Stage 0 → Stage 4）
 
-```mermaid
-flowchart TD
-    IN["请求输入"] --> S0_SAFE{"是否违反全局安全规则？<br/>（禁止目录 / 未经批准的高风险操作 / 关闭系统安全）"}
-    S0_SAFE -- "是" --> BLOCK["拦截或预先提交执行计划请求审批"]
-    S0_SAFE -- "否" --> S0_GATE{"任务分类门控"}
+![5 阶段全链路综合思维树（Stage 0 → Stage 4）](./assets/reasoning-tree-zh-CN-doc02-mermaid.png)
 
-    S0_GATE -- "错别字·查询·简单整理·非交互" --> EXEC_FAST["直接执行（豁免）"]
-    S0_GATE -- "大型·模糊（缺失 Why/Who/完成标准）" --> INT["interview-me<br/>确定4类目标 + Out of Scope"]
-    S0_GATE -- "排查既有计划漏洞" --> GRILL["/grill-me 计划排查"]
-    S0_GATE -- "实质任务（方向明确）" --> PRE_GATE["前置评估门控（2~5行）<br/>+ 事实与因果纠偏"]
-
-    INT --> S1
-    GRILL --> S1
-    PRE_GATE --> S1
-
-    subgraph S1["Stage 1. 前中期调研与上下文压缩（Jev 前中期协同 + MCP/插件路由）"]
-        direction TB
-        S1_LOC{"检索目标"}
-        S1_LOC -- "精确标识符·字符串" --> RG["本地搜索/直接读文件<br/>（不调用 Jev）"]
-        S1_LOC -- "模糊多文件（<=40）" --> JMAP["jev_map_score<br/>（拦截敏感文件 · 不返回正文）"]
-        S1_LOC -- "非结构化日志（10~120条）" --> JTRI["jev_triage_logs<br/>（chunk=6, P2+P3>=0.80 边界兜底）"]
-        S1_LOC -- "外部信息·应用·硬件" --> PLUG["插件/MCP 路由<br/>search_web / keenable / context7 /<br/>browser / CLI / GPU MCP / run-workflow"]
-    end
-
-    S1 --> S2_SENS{"是否为公开/非敏感资料？<br/>（无隐私、密钥、非公开原文）"}
-
-    subgraph S2["Stage 2. [核心] Jev × Z3/SymPy 组合验证回路"]
-        direction TB
-        S2_MATH{"边界（>= vs >）· 多规则（3+）·<br/>分母为0定义域 · 隐含算术？"}
-        S2_MATH -- "是" --> TR["自然语言需求 → 翻译为 Z3/SymPy 代码"]
-        TR --> SB_GATE{"代码是否非敏感？"}
-        SB_GATE -- "是" --> JZ3["组合 B：jev_preset_audit<br/>（z3_translation_audit 3轴）"]
-        SB_GATE -- "否（敏感）" --> Z3RUN
-        JZ3 --> Z3RUN["运行本地 formal-tools<br/>Z3 check_claim / check_equivalence<br/>SymPy check_sympy_domain"]
-        Z3RUN --> PRIO["确立优先级：<br/>翻译一致时 Z3/SymPy 确定性反例 > Jev 概率"]
-
-        S2_PLAN{"实质计划审批前 /<br/>多方案对比？（非敏感）"}
-        S2_PLAN -- "单一计划书" --> JPA["组合 A：jev_preset_audit<br/>（plan_audit 5轴检查）"]
-        S2_PLAN -- "多方案 A/B/C" --> JCMP["组合 A：jev_compare<br/>（codex_choice 隔离 + 逃生选项）"]
-    end
-
-    S2_SENS -- "是" --> S2_MATH
-    S2_SENS -- "是" --> S2_PLAN
-    S2_SENS -- "否（硬拦截 Jev）" --> S2_MATH
-
-    PRIO --> S3
-    JPA --> S3
-    JCMP --> S3
-
-    subgraph S3["Stage 3. 克制实现 · 备份 · 实测验证（lean-coding）"]
-        direction TB
-        PRE_SNAP["本地 Git 检查点（pre）"] --> LADDER["7步决策阶梯<br/>YAGNI→复用→stdlib→平台→已装依赖→简单→最小"]
-        LADDER --> FENCE["切斯特顿栅栏<br/>（保留安全护栏、锁、精度、异常契约）"]
-        FENCE --> TEST["外科手术式改动 + 实跑测试<br/>（退出码 != 0 禁止报告完成）"]
-        TEST --> POST_SNAP["本地 Git 检查点（post）<br/>+ 整篇通读1次（禁止递归重读）"]
-    end
-
-    S3 --> S4
-
-    subgraph S4["Stage 4. 事后自主监控 · 定时两段式分工 · 安全归档优化 · 0% 原生审计 · Settok 多 AI"]
-        direction TB
-        MON["12项定时流水线（本地专责3 + 两段分工6 + 扩展3）<br/>外部初筛采集 → 本地实测/凭证核对 · 新要素雷达3重过滤网"] --> UPD["哈希变化时触发事件联动<br/>ai-self-update（严禁无人修改与自动启用）"]
-        UPD --> ARCH["安全归档优化<br/>白名单保护（排除敏感监控） · 手动 '0' 批量归档旧会话<br/>自动归档时级联归档上游项目（cascade_upstream）"]
-        ARCH --> AUDIT["每日原生审计 A+B + 每周盲测对比<br/>A：零成本确定性告警 / B：0% 规则原生模型 diff 审计"]
-        AUDIT -- "回归·反复打补丁死循环" --> ROLLBACK["基于 Git diff 局部回滚后重打补丁"]
-        MON <--> BRIDGE["Settok 直接 HTTP 桥接<br/>60s 轮询 · 3模式（explicit/follow_up/proactive flash）<br/>25轮/24h 轮换 · brain.on 隔离 · AI 3次上限 · 应用审阅窗输出"]
-    end
-```
+> 本图直接渲染了本文第 2 节的 Mermaid `flowchart TD` 源码（节点、箭头与 subgraph 结构保持原样）。
 
 ---
 

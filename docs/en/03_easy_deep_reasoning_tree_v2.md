@@ -40,63 +40,9 @@ Once you work with AI (Large Language Models, or LLMs) heavily over time, you di
 
 A **"Reasoning Tree"** is a pre-mapped decision chart telling the AI **which checkpoint to pass, which specialized tool to switch on at each fork, and when to halt or roll back**. The map below captures every branch of the live production workflow without omitting a single piece.
 
-```text
-[User Request Input]
- │
- ├─▶ Stage 0. Safety Checkpoint & Task Classification (Pre-Entry Verification)
- │    ├─ Access restricted folder / unapproved install, delete, external send / disable OS security?
- │    │   └─ Yes ──▶ Block immediately, or show execution plan first and wait for user approval
- │    ├─ Very simple task (typo, short translation, quick lookup, non-interactive scheduled run)?
- │    │   └─ Yes ──▶ Execute immediately and output only the result without extra questions (Exempt)
- │    ├─ Large or ambiguous task (missing Why, Who, completion criteria, or Out of Scope)?
- │    │   └─ Yes ──▶ [interview-me] 1–2 short multiple-choice rounds to lock 4-Category Intent + Out of Scope
- │    ├─ Want to stress-test gaps in an already-written plan?
- │    │   └─ Yes ──▶ [/grill-me] Focused existing-plan gap inspection
- │    └─ Clear, substantive edit, coding, or document task?
- │        └─ Yes ──▶ [Pre-Evaluation Gate] 2–5 line summary of necessity, direction & risks + factual error braking
- │
- ├─▶ Stage 1. Early Research & Context Compression (Early Jev + External Tool Routing)
- │    ├─ Looking for an exact function name, word, or error string ──▶ Local PC search directly (no Jev call)
- │    ├─ Ambiguous question across many files (up to 40) ──▶ [jev_map_score] Ranked relevance list only
- │    ├─ 10–120 messy operational/error log lines ──▶ [jev_triage_logs] Semantic triage & compression first
- │    └─ Need external web, app, or hardware info ──▶ Auto-route to the right specialist tool
- │         (fast search / deep page reader / latest coding docs / browser UI / mail-calendar CLI / GPU MCP)
- │
- ├─▶ Stage 2. [Core Highlight] Jev × Z3/SymPy Hybrid Verification (Mid-Stage: Plan Lock & Math Proof)
- │    ├─ ★ Sensitivity Checkpoint: Any PII, secret key, or private original? Hard-block external Jev!
- │    │                            (Local Z3/SymPy runs purely on-device, so it runs without restriction)
- │    ├─ [Branch A: Numerical boundary (>= vs >) · 3+ colliding rules · denominator 0 · hidden math — Synthesis B]
- │    │   1) Translate human-language rules into Z3/SymPy math code
- │    │   2) (If non-sensitive) Jev cross-audits 'original spec vs translated code' on 3 axes (z3_translation_audit)
- │    │   3) Execute Z3 & SymPy locally on-device to obtain a proof or exact counterexample
- │    │   4) ★ Absolute Rule: When translation matches the spec, a math counterexample ALWAYS overrides Jev scores!
- │    └─ [Branch B: Pre-approval substantive plan / comparing options (A, B, C) — Synthesis A (Non-Sensitive)]
- │        ├─ Auditing 1 execution plan ──▶ Jev 5-axis batch audit (plan_audit: omissions, scope, backup, leaps, risks)
- │        └─ Comparing multiple options ──▶ Neutral Jev comparison (jev_compare: hide prior bias + 'revise all' exit)
- │
- ├─▶ Stage 3. Disciplined Implementation · Auto-Backup · Real Tests (lean-coding)
- │    ├─ 1) Right before editing: Save a 'before' time-machine snapshot (pre) in local Git history
- │    ├─ 2) 7-Step Decision Ladder: Check simplest viable layers first and stop at the earliest match
- │    ├─ 3) Chesterton's Fence: Never delete existing safety guards, locks, or error handling before knowing why they exist
- │    ├─ 4) Surgical edit + real test run: Report completion ONLY when errors = 0 (exit code 0)
- │    └─ 5) Right after editing: Save an 'after' snapshot (post) + 1x full re-read to clean leftovers, then stop
- │
- └─▶ Stage 4. Autonomous Monitoring · 2-Tier Schedules & Safe Archiving · 0% Vanilla Audit · Settok Multi-AI
-      ├─ 1) 12 Scheduled Jobs (2-Tier Division) + $0 Automated Triggers:
-      │     · 3 Local-Only (app patches · daily vanilla audit · Settok real-time bridge)
-      │     · 6 Two-Tier Collaborative (external AI lead 1st scan → local AI real-device/evidence check · skip duplicates)
-      │     · 3 New Extensions (new IT radar 3-layer filter · weekly blind showdown · external publish/feedback, off by default)
-      ├─ 2) Event-Chained Self-Update & Safe Archive Optimization:
-      │     · Open review window only on hash change (zero unattended edits · zero auto-enabling)
-      │     · Allowlist protection (billing/scam/refund monitors intentionally excluded from auto-archive)
-      │     · Manual '0' bulk-archives stale threads / Auto-archive protects unread + cascades upstream (cascade_upstream)
-      ├─ 3) Daily 0% Vanilla Audit (A+B) & Weekly Blind Comparison:
-      │     · 0% global-rules vanilla AI cross-audits recent diffs → recommends 'partial revert-then-repatch' on repatch loops
-      └─ 4) Settok Direct HTTP Bridge & Communication/Review Channel Separation:
-            · 60s poll · 3 modes (explicit / follow_up / proactive lightweight flash → NO_REPLY silence) · 25-turn/24h rotation
-            · Large-task progress indicator (work-op) · per-room memory lock (brain.on) · DPAPI keys · AI 3-turn hard cap
-            · Separate technical AI coordination from plain user summaries + render markdown/diagrams in the agent app on PC & mobile
-```
+![Following the Full Integrated Reasoning Tree at a Glance (Stage 0 → Stage 4)](./assets/reasoning-tree-en-doc03-easy-guide.png)
+
+> Source of this image: the text-tree block of this document (replaced here by the rendered image).
 
 ---
 

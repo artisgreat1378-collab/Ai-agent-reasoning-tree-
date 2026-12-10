@@ -52,6 +52,11 @@
 2. **Before/After Backup**: Run local mirror Git checkpoints (`pre`/`post`) before and after major rule, skill, or code changes.
 3. **7-Step Decision Ladder** *(stop at the earliest step that satisfies requirements and safety boundaries)*:
    `① YAGNI → ② Reuse existing code → ③ Standard library → ④ Platform/runtime built-ins → ⑤ Already-installed dependencies → ⑥ Simple direct implementation → ⑦ Minimal working code` (no single-caller abstract classes, one-off wrappers, or dead branches).
+
+> Where that ladder is drawn out: `./assets/reasoning-tree-en-doc01-decision-ladder.png`
+
+![The lean-coding 7-step decision ladder](./assets/reasoning-tree-en-doc01-decision-ladder.png)
+
 4. **Chesterton's Fence**: Never delete or weaken non-obvious safety guards, locks, precision types, atomic replacements, path normalization, or exception contracts without first confirming why they exist. Record intentional simplification limits in 1 line: `shortcut: <limitation>, <upgrade trigger>`.
 5. **Execution, Verification & Re-Read**: After surgical minimal edits, actually run relevant tests (**never report completion before resolving exit code `!= 0`**, and state untested areas). Immediately after updating, re-read the modified target once to clean up only newly introduced duplicates/leftovers, then stop recursive re-reads.
 

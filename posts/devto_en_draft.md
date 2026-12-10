@@ -10,6 +10,8 @@ tags: ai, agents, formalverification, workflow
 > 1. **Raw Rules Template** (copy-paste into `AGENTS.md` or global rules)
 > 2. **Expert Architecture & Mermaid Tree** (Stage 0→4 design & trade-offs)
 > 3. **Easy-Deep Full Guide** (zero-omission plain-language walkthrough, ~2x depth)
+>
+> **Rendered diagrams (PNG on `main`):** [Stage 0→4 reasoning tree](https://raw.githubusercontent.com/artisgreat1378-collab/Ai-agent-reasoning-tree-/main/docs/en/assets/reasoning-tree-en-doc02-mermaid.png) · [7-step decision ladder](https://raw.githubusercontent.com/artisgreat1378-collab/Ai-agent-reasoning-tree-/main/docs/en/assets/reasoning-tree-en-doc01-decision-ladder.png) · [Easy-guide poster](https://raw.githubusercontent.com/artisgreat1378-collab/Ai-agent-reasoning-tree-/main/docs/en/assets/reasoning-tree-en-doc03-easy-guide.png)
 
 ---
 
