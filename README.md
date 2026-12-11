@@ -37,7 +37,7 @@ Every language edition ships in the exact same **3-file split format** so you ca
 ---
 
 ## Community Release Drafts
-- [Dev.to Draft (English, `published: false`)](posts/devto_en_draft.md)
+- [Dev.to Post (English, published 12/07)](https://dev.to/artisgreat1378collab/beyond-prompting-a-5-stage-ai-agent-reasoning-tree-with-jev-z3sympy-proofs-0-rule-audits--20hg) (source: [posts/devto_en_draft.md](posts/devto_en_draft.md))
 - [GeekNews Show GN Draft (Korean)](posts/geeknews_ko_draft.md)
 
 ## Feedback & Maintenance Policy
