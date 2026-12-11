@@ -42,7 +42,7 @@
 
 ![一图跟读全链路综合思维树（Stage 0 → Stage 4）](./assets/reasoning-tree-zh-CN-doc03-easy-guide.png)
 
-> 图源：本文中的文本树区块（本节以图片替代）。
+> 图源：由原始图表源码渲染而成的 PNG。
 
 ---
 

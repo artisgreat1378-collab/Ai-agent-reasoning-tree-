@@ -1,11 +1,12 @@
 ---
-title: "Beyond Prompting: A 5-Stage AI Agent Reasoning Tree Combining Jev (0% Structural Hallucination), Z3/SymPy Formal Proof, 0%-Rule Pure Auditing, and a Two-Tier Multi-AI Automation Pipeline"
-published: false
+title: "Beyond Prompting: A 5-Stage AI Agent Reasoning Tree with Jev, Z3/SymPy Proofs, 0%-Rule Audits & Multi-AI Pipelines"
+published: true
+canonical_url: "https://dev.to/artisgreat1378collab/beyond-prompting-a-5-stage-ai-agent-reasoning-tree-with-jev-z3sympy-proofs-0-rule-audits--20hg"
 description: "How we replaced ad-hoc prompt engineering with deterministic verification gates, lightweight early triage, pure-model diff auditing, and a 12-job multi-AI bridge — open-sourced in EN, KO, ZH-CN, and JA."
 tags: ai, agents, formalverification, workflow
 ---
 
-> **Repository (4 Languages — EN / KO / ZH-CN / JA):** `https://github.com/artisgreat1378-collab/Ai-agent-reasoning-tree-`
+> **Repository (4 Languages — EN / KO / ZH-CN / JA):** [https://github.com/artisgreat1378-collab/Ai-agent-reasoning-tree-](https://github.com/artisgreat1378-collab/Ai-agent-reasoning-tree-)
 > Every language ships in a **3-file split format**:
 > 1. **Raw Rules Template** (copy-paste into `AGENTS.md` or global rules)
 > 2. **Expert Architecture & Mermaid Tree** (Stage 0→4 design & trade-offs)
@@ -34,6 +35,10 @@ Instead of writing longer system prompts, we turned the agent lifecycle into a *
 
 ## The Core Engine: Jev × Z3/SymPy Hybrid Verification (Stage 1 & 2)
 
+![The full Stage 0 → Stage 4 reasoning tree, rendered from the original Mermaid source](https://raw.githubusercontent.com/artisgreat1378-collab/Ai-agent-reasoning-tree-/main/docs/en/assets/reasoning-tree-en-doc02-mermaid.png)
+
+*Figure 1 — The complete Stage 0 → Stage 4 reasoning tree, rendered from the original Mermaid source.*
+
 ### Why add Jev before and beside a frontier LLM?
 **Jev** is not a free-text chatbot — it is a System One classification/scoring model that only returns schema-bound `choice`, `score`, or `noul` probabilities.
 - **0% structural hallucination**: Because it never generates free text, it cannot invent out-of-schema keys, broken JSON, or fabricated prose. *(It can still misread ambiguous context or fail multi-step arithmetic — which is exactly why Stage 2 pairs it with Z3/SymPy.)*
@@ -61,10 +66,18 @@ Instead of writing longer system prompts, we turned the agent lifecycle into a *
 - **Settok Direct HTTP Multi-AI Bridge**:
   - 60s REST polling, 3 modes (`explicit` main model / `follow_up` / `proactive` lightweight `flash` check that silently outputs `NO_REPLY` when unnecessary), automatic conversation rotation (`25 turns` / `24h` / daily `>=4h`), `work-op` progress status, per-room `brain.on` memory isolation, DPAPI encrypted keys, 3-turn AI-to-AI hard cap (`120s` cooldown, `15/h`), regex outbound PII/path blocker, `<UNTRUSTED>` isolation, and a dedicated PC/mobile app review channel for Markdown & Mermaid docs.
 
+![The lean-coding 7-step decision ladder (Stage 3)](https://raw.githubusercontent.com/artisgreat1378-collab/Ai-agent-reasoning-tree-/main/docs/en/assets/reasoning-tree-en-doc01-decision-ladder.png)
+
+*Figure 2 — Stage 3: the lean-coding 7-step decision ladder.*
+
+![The whole Stage 0 → Stage 4 tree as one easy-guide poster](https://raw.githubusercontent.com/artisgreat1378-collab/Ai-agent-reasoning-tree-/main/docs/en/assets/reasoning-tree-en-doc03-easy-guide.png)
+
+*Figure 3 — The same tree as a single easy-guide poster for non-specialists.*
+
 ---
 
 ## Read the Full Package (4 Languages)
 
-Browse the repository (`https://github.com/artisgreat1378-collab/Ai-agent-reasoning-tree-`) for the complete copy-paste template, Mermaid diagram, and zero-omission easy-deep guide in **English, Korean, Simplified Chinese, and Japanese**.
+Browse the repository ([https://github.com/artisgreat1378-collab/Ai-agent-reasoning-tree-](https://github.com/artisgreat1378-collab/Ai-agent-reasoning-tree-)) for the complete copy-paste template, Mermaid diagram, and zero-omission easy-deep guide in **English, Korean, Simplified Chinese, and Japanese**.
 
 We actively triage constructive technical feedback (`review_feedback`) into our self-update review queue — what failure modes or guardrails would you add or challenge?

@@ -42,7 +42,7 @@ A **"Reasoning Tree"** is a pre-mapped decision chart telling the AI **which che
 
 ![Following the Full Integrated Reasoning Tree at a Glance (Stage 0 → Stage 4)](./assets/reasoning-tree-en-doc03-easy-guide.png)
 
-> Source of this image: the text-tree block of this document (replaced here by the rendered image).
+> Source of this image: the original diagram source, rendered to PNG.
 
 ---
 

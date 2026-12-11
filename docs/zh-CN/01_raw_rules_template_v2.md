@@ -53,7 +53,7 @@
 3. **7 步决策阶梯** *（在满足需求与安全底线的最靠前一步即刻停止）*：
    `① YAGNI → ② 复用既有代码 → ③ 标准库 → ④ 平台/运行时内置能力 → ⑤ 已安装依赖 → ⑥ 简单直接实现 → ⑦ 最小可用代码`（禁止为单一调用方新建抽象类、一次性封装壳或死分支）。
 
-> 这张阶梯的图示版本：`./assets/reasoning-tree-zh-CN-doc01-decision-ladder.png`
+> 图：7 步决策阶梯
 
 ![lean-coding 7 步决策阶梯](./assets/reasoning-tree-zh-CN-doc01-decision-ladder.png)
 

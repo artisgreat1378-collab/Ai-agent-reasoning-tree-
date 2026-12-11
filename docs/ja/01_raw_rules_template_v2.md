@@ -53,7 +53,7 @@
 3. **7段階決定ラダー** *（要件と安全線を満たす最も手前の段階で停止する）*：
    `① YAGNI → ② 既存コード再利用 → ③ 標準ライブラリ → ④ プラットフォーム・ランタイム内蔵 → ⑤ 導入済み依存関係 → ⑥ 単純な直接実装 → ⑦ 最小動作コード`（呼び出し元1箇所の抽象クラス・1回限りラッパー・到達不能分岐を禁止）。
 
-> このラダーを図にした資料：`./assets/reasoning-tree-ja-doc01-decision-ladder.png`
+> 図：7段階決定ラダー
 
 ![lean-coding 7段階決定ラダー](./assets/reasoning-tree-ja-doc01-decision-ladder.png)
 

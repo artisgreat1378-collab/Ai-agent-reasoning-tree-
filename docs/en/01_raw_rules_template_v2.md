@@ -53,7 +53,7 @@
 3. **7-Step Decision Ladder** *(stop at the earliest step that satisfies requirements and safety boundaries)*:
    `① YAGNI → ② Reuse existing code → ③ Standard library → ④ Platform/runtime built-ins → ⑤ Already-installed dependencies → ⑥ Simple direct implementation → ⑦ Minimal working code` (no single-caller abstract classes, one-off wrappers, or dead branches).
 
-> Where that ladder is drawn out: `./assets/reasoning-tree-en-doc01-decision-ladder.png`
+> Figure: the 7-step decision ladder
 
 ![The lean-coding 7-step decision ladder](./assets/reasoning-tree-en-doc01-decision-ladder.png)
 
